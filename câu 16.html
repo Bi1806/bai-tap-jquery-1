@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thêm và xóa hàng trong Table </title>
+  <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+<link rel="stylesheet" type="text/css" href="style.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+
+</head>
+<body style="border:1px solid grey">
+  	<h2>Quản lý thông tin user</h2>
+    <form>
+        <input type="text" id="name" placeholder="Name">
+        <input type="text" id="email" placeholder="Email Address">
+        <input type="text" placeholder="Birthdate" id="datepicker">
+    	<input type="button" class="add-row" value="Add Row">
+    </form>
+    <table>
+        <thead>
+            <tr>
+                <th>Select</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Birthdate</th>
+            </tr>
+        </thead>
+        <tbody>
+           
+        </tbody>
+    </table>
+    <script>
+$(document).ready(function() {
+  // Khởi tạo datepicker cho input Birthdate
+  $("#datepicker").datepicker({
+    dateFormat: "dd/mm/yy"
+  });
+
+  // Hàm kiểm tra email đúng định dạng
+  function isValidEmail(email) {
+    var emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailReg.test(email);
+  }
+
+  // Hàm kiểm tra định dạng ngày dd/mm/yyyy
+  function isValidDate(dateString) {
+    // Kiểm tra định dạng bằng regex
+    var regex = /^(\d{2})\/(\d{2})\/(\d{4})$/;
+    if(!regex.test(dateString)) return false;
+    var parts = dateString.split("/");
+    var day = parseInt(parts[0], 10);
+    var month = parseInt(parts[1], 10);
+    var year = parseInt(parts[2], 10);
+
+    // Kiểm tra ngày hợp lệ trong tháng
+    var dt = new Date(year, month - 1, day);
+    return dt && (dt.getMonth() + 1) === month && dt.getDate() === day && dt.getFullYear() === year;
+  }
+
+  // Xử lý khi nhấn nút Add Row
+  $(".add-row").click(function() {
+    var name = $("#name").val().trim();
+    var email = $("#email").val().trim();
+    var birthdate = $("#datepicker").val().trim();
+
+    // Kiểm tra thông tin bắt buộc
+    if(name === "") {
+      alert("Please enter name");
+      return;
+    }
+    if(email === "" || !isValidEmail(email)) {
+      alert("Please enter a valid email");
+      return;
+    }
+    if(birthdate === "" || !isValidDate(birthdate)) {
+      alert("Please enter a valid birthdate (dd/mm/yyyy)");
+      return;
+    }
+
+    // Thêm row mới vào tbody
+    var newRow = `<tr>
+      <td><input type="checkbox" class="row-select"></td>
+      <td>${name}</td>
+      <td>${email}</td>
+      <td>${birthdate}</td>
+    </tr>`;
+
+    $("table tbody").append(newRow);
+
+    // Xóa dữ liệu sau khi thêm
+    $("#name, #email, #datepicker").val("");
+  });
+
+  // Xử lý khi nhấn nút Delete Row
+  $(".delete-row").click(function() {
+    $("table tbody input.row-select:checked").closest("tr").remove();
+  });
+});
+</script>
+
+    <button type="button" class="delete-row">Delete Row</button>
+</body> 
+</html>
+
+

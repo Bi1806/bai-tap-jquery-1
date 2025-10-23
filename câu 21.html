@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>WORK TO-DOS</title>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<style>
+body {
+    background-color: #009ac7;
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    padding-top: 50px;
+}
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+p {
+    margin: 4px 0;
+    color: #b0e6ff;
+}
+#container {
+    width: 400px;
+    margin: 0 auto;
+}
+input[type="text"] {
+    width: 80%;
+    padding: 10px;
+    border: none;
+    border-radius: 4px;
+}
+button {
+    padding: 10px;
+    border: none;
+    background: #004e66;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+li {
+    background-color: #5fd8b2;
+    color: white;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+li.completed {
+    background-color: #8f8f8f;
+    text-decoration: line-through;
+}
+.remove {
+    background: #00788a;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h1>WORK TO-DOS</h1>
+<p>Enter text into the input field to add items to your list.</p>
+<p>Click the item to mark it as complete.</p>
+<p>Click the "X" to remove the item from your list.</p>
+
+<div id="container">
+    <input type="text" id="newItem" placeholder="New item...">
+    <button id="addBtn">+</button>
+    <ul id="todoList"></ul>
+</div>
+
+<script>
+$(document).ready(function(){
+    // Thêm công việc mới
+    $("#addBtn").click(function(){
+        let text = $("#newItem").val().trim();
+        if(text !== ""){
+            $("#todoList").append(
+                `<li>${text} <button class="remove">X</button></li>`
+            );
+            $("#newItem").val("");
+        }
+    });
+
+    // Nhấn Enter để thêm
+    $("#newItem").keypress(function(e){
+        if(e.which == 13){
+            $("#addBtn").click();
+        }
+    });
+
+    // Đánh dấu hoàn thành
+    $(document).on("click", "li", function(){
+        $(this).toggleClass("completed");
+    });
+
+    // Xóa công việc
+    $(document).on("click", ".remove", function(e){
+        e.stopPropagation(); // tránh kích hoạt sự kiện "hoàn thành"
+        $(this).parent().fadeOut(300, function(){
+            $(this).remove();
+        });
+    });
+});
+</script>
+
+</body>
+</html>
